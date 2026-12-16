@@ -1,6 +1,6 @@
 # Results summary
 
-Generated 2026-12-16 14:46 from results/*/result.json.
+The 12 runs recorded on 16 December 2026.
 
 | Experiment | Resilience | Fault: failed reads | Fault: p(95) ms | Fault: from cache | Recovery: failed reads | Recovery: p(95) ms | Isolation violations | Verdict | Evidence |
 |---|---|---|---|---|---|---|---|---|---|

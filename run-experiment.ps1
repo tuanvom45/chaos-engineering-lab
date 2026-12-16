@@ -27,9 +27,7 @@ param(
     [ValidateRange(10, 600)] [int] $BaselineSeconds = 30,
     [ValidateRange(10, 600)] [int] $FaultSeconds = 45,
     [ValidateRange(10, 600)] [int] $RecoverySeconds = 45,
-    [switch] $NoBuild,
-    [string] $WindowTitle,
-    [int] $HoldSeconds = 0
+    [switch] $NoBuild
 )
 
 Set-StrictMode -Version 1.0
@@ -38,11 +36,6 @@ $ProgressPreference = 'SilentlyContinue'
 $root = $PSScriptRoot
 $agentUrl = 'http://127.0.0.1:5199'
 $gatewayUrl = 'http://127.0.0.1:5200'
-
-if ($WindowTitle) {
-    . (Join-Path $root 'tools/console-window.ps1')
-    Set-ConsoleWindow -Title $WindowTitle
-}
 
 function Write-Line {
     param([string] $Text, [string] $Color = 'Gray')
@@ -242,5 +235,3 @@ $verdictColor = if ($result.verdict -eq 'HYPOTHESIS HELD') { 'Green' } elseif ($
 Write-Line '' 'Gray'
 Write-Line "VERDICT: $($result.verdict)" $verdictColor
 Write-Line "Evidence: $outRelative/ (report.md, dashboard.html, live.log, k6.log, agent.log, gateway.log)" 'DarkGray'
-
-if ($HoldSeconds -gt 0) { Start-Sleep -Seconds $HoldSeconds }

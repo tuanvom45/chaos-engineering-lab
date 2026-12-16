@@ -269,15 +269,14 @@ Each run has its own folder in [results/](results/), named `<experiment>-resilie
 - .NET 9 SDK
 - PowerShell 7
 - k6 (tested with v2.4.0)
-- For recordings: ffmpeg with libx264
-- For dashboard screenshots: Microsoft Edge
 
 ```powershell
 dotnet test                                            # 15 unit tests
 ./run-experiment.ps1 -Experiment E5 -Resilience tuned  # one run, about 3 minutes
 ./run-all.ps1                                          # all 12 runs, about 30 minutes
-./run-all.ps1 -Record -Ffmpeg C:\tools\ffmpeg.exe      # the same, with screen recordings
 ```
+
+A new run replaces the files in its folder under `results/`.
 
 **Safety:**
 
@@ -285,17 +284,6 @@ dotnet test                                            # 15 unit tests
 - The runner stops only the processes it started.
 - Every fault removes itself after at most 120 s, even if the runner dies.
 - E4 keeps the whole machine's CPU about 80% busy for 45 s.
-
-## Next steps for a real service
-
-1. **Start in a dev environment with in-code faults.** Polly chaos strategies need no infrastructure. Then move to
-   Azure Chaos Studio faults on a sandbox, and to a shared environment only with approval and an agreed time window.
-2. **Check every timeout and retry budget against the response-time target.** E1, E2 and E5 show that retries can
-   break the target even when users see no errors.
-3. **Add cross-tenant probes to every chaos experiment on a multi-tenant system.** A fallback cache is an easy place
-   to leak data.
-4. **Agree with the team before any run on shared resources.** Agree on the steady-state metrics, the abort
-   conditions and the people who are on hand.
 
 ## Repository layout
 
@@ -308,17 +296,7 @@ tests/ChaosLab.Tests/  NUnit unit tests (15)
 experiments/           E1–E5: fault, hypothesis and thresholds of each scenario
 k6/                    load script: steady load, fault switching, cross-tenant probes, reports
 run-experiment.ps1     runs one scenario and prints the verdict
-run-all.ps1            runs all 12 runs, then writes results/SUMMARY.md
-tools/                 screen recording, dashboard screenshot, summary
+run-all.ps1            runs all 12 runs, one after the other
 results/               evidence of the 12 runs
 docs/images/           stills from the recordings, used in this README
 ```
-
-## Limitations
-
-- **One machine and a loopback network.** The demo shows how the system behaves, not production capacity. Latencies
-  in the cloud are much higher.
-- **The faults come from a local agent** that plays the part of Azure Chaos Studio.
-- **Each configuration was run once.** The figures can vary by a few percent from one run to the next.
-- **In E4, k6 shares the busy CPU with the services,** so the measurement itself is affected.
-- **The fallback cache can serve stale data.** Whether stale data is acceptable is a business decision.
