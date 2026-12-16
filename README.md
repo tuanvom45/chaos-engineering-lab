@@ -173,15 +173,19 @@ Each recording shows the console of one run:
 
 ## Results
 
-The figures are for the fault phase. ✅ means the hypothesis held; ❌ means it was disproved.
+The figures are for the fault phase. ✅ means the hypothesis held; ❌ means it was disproved. Each result links to the
+video of its run.
 
 | Experiment | `off` | `on` | `tuned` |
 |---|---|---|---|
-| E1 Stops API goes down | ❌ 96.22% failed | ❌ 0% failed, p95 1,206 ms | ✅ 0% failed, p95 691 ms |
-| E2 Slow stops API | ❌ 0% failed, p95 1,518 ms | ❌ 0% failed, p95 1,250 ms | ✅ 0% failed, p95 682 ms |
-| E3 Stops API returns errors | ❌ 31.34% failed | ✅ 0% failed, p95 199 ms | not run |
-| E4 Busy host | not run | ✅ 0% failed, p95 11 ms | not run |
-| E5 Stops API unreachable | ❌ 74.09% failed, p95 10,019 ms | ❌ 0% failed, p95 1,252 ms | ✅ 0% failed, p95 702 ms |
+| E1 Stops API goes down | ❌ 96.22% failed ([video](results/e1-stop-service-resilience-off/recording.mp4)) | ❌ 0% failed, p95 1,206 ms ([video](results/e1-stop-service-resilience-on/recording.mp4)) | ✅ 0% failed, p95 691 ms ([video](results/e1-stop-service-resilience-tuned/recording.mp4)) |
+| E2 Slow stops API | ❌ 0% failed, p95 1,518 ms ([video](results/e2-latency-resilience-off/recording.mp4)) | ❌ 0% failed, p95 1,250 ms ([video](results/e2-latency-resilience-on/recording.mp4)) | ✅ 0% failed, p95 682 ms ([video](results/e2-latency-resilience-tuned/recording.mp4)) |
+| E3 Stops API returns errors | ❌ 31.34% failed ([video](results/e3-error-injection-resilience-off/recording.mp4)) | ✅ 0% failed, p95 199 ms ([video](results/e3-error-injection-resilience-on/recording.mp4)) | not run |
+| E4 Busy host | not run | ✅ 0% failed, p95 11 ms ([video](results/e4-cpu-pressure-resilience-on/recording.mp4)) | not run |
+| E5 Stops API unreachable | ❌ 74.09% failed, p95 10,019 ms ([video](results/e5-blackhole-resilience-off/recording.mp4)) | ❌ 0% failed, p95 1,252 ms ([video](results/e5-blackhole-resilience-on/recording.mp4)) | ✅ 0% failed, p95 702 ms ([video](results/e5-blackhole-resilience-tuned/recording.mp4)) |
+
+GitHub does not play the videos inside the page. Open a video and download it with the **Download raw file** button;
+each video is about 1 MB.
 
 - The steady state held in all 12 runs: 0% failed reads and a p95 of 2–4 ms in the baseline.
 - In every run, the recovery phase had 0% failed reads and a p95 of 2–4 ms.
