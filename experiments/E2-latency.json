@@ -1,0 +1,18 @@
+{
+  "id": "E2",
+  "slug": "e2-latency",
+  "title": "Slow stops API (latency injection)",
+  "chaosStudioFault": "Network Latency (agent-based, NetworkLatency-1.2)",
+  "fault": {
+    "description": "The chaos agent adds 1500 ms to every request from the gateway to the stops API.",
+    "inject": { "method": "POST", "url": "http://127.0.0.1:5199/faults/latency?milliseconds=1500&seconds=120" },
+    "remove": { "method": "DELETE", "url": "http://127.0.0.1:5199/faults" }
+  },
+  "hypothesis": "When the stops API answers 1500 ms late, the gateway stops waiting for it: failed reads stay under 1% and p(95) under 1000 ms. After the latency is removed, p(95) is back under 500 ms.",
+  "thresholds": {
+    "read_failed{phase:fault}": ["rate<0.01"],
+    "read_duration{phase:fault}": ["p(95)<1000"],
+    "read_failed{phase:recovery}": ["rate<0.01"],
+    "read_duration{phase:recovery}": ["p(95)<500"]
+  }
+}

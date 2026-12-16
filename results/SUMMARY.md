@@ -1,0 +1,18 @@
+# Results summary
+
+Generated 2026-12-16 14:46 from results/*/result.json.
+
+| Experiment | Resilience | Fault: failed reads | Fault: p(95) ms | Fault: from cache | Recovery: failed reads | Recovery: p(95) ms | Isolation violations | Verdict | Evidence |
+|---|---|---|---|---|---|---|---|---|---|
+| E1 Stops API goes down (service termination) | off | 96.22% | 2,042 | 0.00% | 0.00% | 2 | 0 | **HYPOTHESIS DISPROVED** | [report](e1-stop-service-resilience-off/report.md) · [video](e1-stop-service-resilience-off/recording.mp4) · [dashboard](e1-stop-service-resilience-off/dashboard.png) |
+| E1 Stops API goes down (service termination) | on | 0.00% | 1,206 | 99.88% | 0.00% | 3 | 0 | **HYPOTHESIS DISPROVED** | [report](e1-stop-service-resilience-on/report.md) · [video](e1-stop-service-resilience-on/recording.mp4) · [dashboard](e1-stop-service-resilience-on/dashboard.png) |
+| E1 Stops API goes down (service termination) | tuned | 0.00% | 691 | 99.88% | 0.00% | 3 | 0 | **HYPOTHESIS HELD** | [report](e1-stop-service-resilience-tuned/report.md) · [video](e1-stop-service-resilience-tuned/recording.mp4) · [dashboard](e1-stop-service-resilience-tuned/dashboard.png) |
+| E2 Slow stops API (latency injection) | off | 0.00% | 1,518 | 0.00% | 0.00% | 3 | 0 | **HYPOTHESIS DISPROVED** | [report](e2-latency-resilience-off/report.md) · [video](e2-latency-resilience-off/recording.mp4) · [dashboard](e2-latency-resilience-off/dashboard.png) |
+| E2 Slow stops API (latency injection) | on | 0.00% | 1,250 | 99.88% | 0.00% | 3 | 0 | **HYPOTHESIS DISPROVED** | [report](e2-latency-resilience-on/report.md) · [video](e2-latency-resilience-on/recording.mp4) · [dashboard](e2-latency-resilience-on/dashboard.png) |
+| E2 Slow stops API (latency injection) | tuned | 0.00% | 682 | 99.88% | 0.00% | 4 | 0 | **HYPOTHESIS HELD** | [report](e2-latency-resilience-tuned/report.md) · [video](e2-latency-resilience-tuned/recording.mp4) · [dashboard](e2-latency-resilience-tuned/dashboard.png) |
+| E3 Stops API returns errors (fault injection in code) | off | 31.34% | 3 | 0.00% | 0.00% | 3 | 0 | **HYPOTHESIS DISPROVED** | [report](e3-error-injection-resilience-off/report.md) · [video](e3-error-injection-resilience-off/recording.mp4) · [dashboard](e3-error-injection-resilience-off/dashboard.png) |
+| E3 Stops API returns errors (fault injection in code) | on | 0.00% | 199 | 1.73% | 0.00% | 3 | 0 | **HYPOTHESIS HELD** | [report](e3-error-injection-resilience-on/report.md) · [video](e3-error-injection-resilience-on/recording.mp4) · [dashboard](e3-error-injection-resilience-on/dashboard.png) |
+| E4 Busy host (CPU pressure) | on | 0.00% | 11 | 0.00% | 0.00% | 4 | 0 | **HYPOTHESIS HELD** | [report](e4-cpu-pressure-resilience-on/report.md) · [video](e4-cpu-pressure-resilience-on/recording.mp4) · [dashboard](e4-cpu-pressure-resilience-on/dashboard.png) |
+| E5 Stops API unreachable (network blackhole) | off | 74.09% | 10,019 | 0.00% | 0.00% | 3 | 0 | **HYPOTHESIS DISPROVED** | [report](e5-blackhole-resilience-off/report.md) · [video](e5-blackhole-resilience-off/recording.mp4) · [dashboard](e5-blackhole-resilience-off/dashboard.png) |
+| E5 Stops API unreachable (network blackhole) | on | 0.00% | 1,252 | 99.88% | 0.00% | 3 | 0 | **HYPOTHESIS DISPROVED** | [report](e5-blackhole-resilience-on/report.md) · [video](e5-blackhole-resilience-on/recording.mp4) · [dashboard](e5-blackhole-resilience-on/dashboard.png) |
+| E5 Stops API unreachable (network blackhole) | tuned | 0.00% | 702 | 99.88% | 0.00% | 2 | 0 | **HYPOTHESIS HELD** | [report](e5-blackhole-resilience-tuned/report.md) · [video](e5-blackhole-resilience-tuned/recording.mp4) · [dashboard](e5-blackhole-resilience-tuned/dashboard.png) |

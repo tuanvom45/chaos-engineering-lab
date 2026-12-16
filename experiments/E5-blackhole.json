@@ -1,0 +1,17 @@
+{
+  "id": "E5",
+  "slug": "e5-blackhole",
+  "title": "Stops API unreachable (network blackhole)",
+  "chaosStudioFault": "NSG Security Rule deny (service-direct), Network Disconnect (agent-based)",
+  "fault": {
+    "description": "The chaos agent holds all traffic between the gateway and the stops API without answering, like a firewall that drops packets.",
+    "inject": { "method": "POST", "url": "http://127.0.0.1:5199/faults/blackhole?seconds=120" },
+    "remove": { "method": "DELETE", "url": "http://127.0.0.1:5199/faults" }
+  },
+  "hypothesis": "When the stops API cannot be reached and calls hang, the gateway fails fast and serves stops it has served before: failed reads stay under 1% and p(95) under 1000 ms. After the network is back, reads stay error-free.",
+  "thresholds": {
+    "read_failed{phase:fault}": ["rate<0.01"],
+    "read_duration{phase:fault}": ["p(95)<1000"],
+    "read_failed{phase:recovery}": ["rate<0.01"]
+  }
+}

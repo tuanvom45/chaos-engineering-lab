@@ -1,0 +1,18 @@
+{
+  "id": "E1",
+  "slug": "e1-stop-service",
+  "title": "Stops API goes down (service termination)",
+  "chaosStudioFault": "Stop Service / Kill Process (agent-based), Stop App Service, VM Shutdown",
+  "fault": {
+    "description": "The chaos agent kills the stops API process at the start of the fault phase and starts it again at the end.",
+    "inject": { "method": "POST", "url": "http://127.0.0.1:5199/faults/stop-service?seconds=120" },
+    "remove": { "method": "DELETE", "url": "http://127.0.0.1:5199/faults" }
+  },
+  "hypothesis": "While the stops API is down, the gateway keeps answering reads of stops it has served before: failed reads stay under 1% and p(95) under 1000 ms. After the stops API is back, reads stay error-free and most of them are live again.",
+  "thresholds": {
+    "read_failed{phase:fault}": ["rate<0.01"],
+    "read_duration{phase:fault}": ["p(95)<1000"],
+    "read_failed{phase:recovery}": ["rate<0.01"],
+    "served_from_cache{phase:recovery}": ["rate<0.25"]
+  }
+}

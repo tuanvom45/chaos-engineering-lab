@@ -1,0 +1,17 @@
+{
+  "id": "E3",
+  "slug": "e3-error-injection",
+  "title": "Stops API returns errors (fault injection in code)",
+  "chaosStudioFault": "No direct equivalent; done in code with the Polly chaos strategy (AddChaosOutcome)",
+  "fault": {
+    "description": "The gateway's own Polly chaos strategy turns 30% of its calls to the stops API into 503 responses.",
+    "inject": { "method": "POST", "url": "http://127.0.0.1:5200/admin/chaos/fault?rate=0.3&seconds=120" },
+    "remove": { "method": "DELETE", "url": "http://127.0.0.1:5200/admin/chaos" }
+  },
+  "hypothesis": "When 30% of the calls to the stops API fail with 503, retries hide the errors from the user: failed reads stay under 1% and p(95) under 1000 ms.",
+  "thresholds": {
+    "read_failed{phase:fault}": ["rate<0.01"],
+    "read_duration{phase:fault}": ["p(95)<1000"],
+    "read_failed{phase:recovery}": ["rate<0.01"]
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "id": "E4",
+  "slug": "e4-cpu-pressure",
+  "title": "Busy host (CPU pressure)",
+  "chaosStudioFault": "CPU Pressure (agent-based, CPUPressure-1.0)",
+  "fault": {
+    "description": "The chaos agent keeps every logical processor of the machine about 80% busy.",
+    "inject": { "method": "POST", "url": "http://127.0.0.1:5199/faults/cpu?level=80&seconds=120" },
+    "remove": { "method": "DELETE", "url": "http://127.0.0.1:5199/faults" }
+  },
+  "hypothesis": "When the host CPU is about 80% busy, reads still succeed: failed reads stay under 1% and p(95) under 1000 ms.",
+  "thresholds": {
+    "read_failed{phase:fault}": ["rate<0.01"],
+    "read_duration{phase:fault}": ["p(95)<1000"],
+    "read_failed{phase:recovery}": ["rate<0.01"]
+  }
+}

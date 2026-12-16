@@ -1,0 +1,11 @@
+bin/
+obj/
+.vs/
+*.user
+TestResults/
+
+# Raw data of the runs stays on the machine that ran them. The repository keeps report.md, recording.mp4,
+# console.png and dashboard.png of each run, and results/SUMMARY.md.
+results/*/*.log
+results/*/*.json
+results/*/dashboard.html
